@@ -3,7 +3,7 @@ import Foundation
 /// Stable IDs are saved independently of menu order. All added profiles await CarWithin road tests.
 enum MotorcycleProfile: String, CaseIterable {
     case cfmoto700MT, cfmoto800MT, cfmoto675SRR, benelliTRK, vogeDS800X, zontes368E, zontes368G, zontes703RR, qjSRT550
-    case kove625X, moriniXCape1200, kove450Rally, kove800X, shouqu, koveInstrument, ns150la, sundiroNS125LA
+    case kove625X, moriniXCape1200, kove450Rally, kove800X, shouqu, koveInstrument, ns150xc, sundiroNS125LA
 
     enum Transport { case easyConn, yunmo, thinkerRide, shouqu, erya }
     var transport: Transport {
@@ -22,18 +22,18 @@ enum MotorcycleProfile: String, CaseIterable {
             .zontes368G: "升仕 368G", .zontes703RR: "升仕 703RR", .qjSRT550: "钱江 SRT550",
             .kove625X: "凯越 625X", .moriniXCape1200: "摩托莫里尼 X-Cape 1200",
             .kove450Rally: "凯越 450 Rally", .kove800X: "凯越 800X", .shouqu: "首驱 480×208", .koveInstrument: "凯越仪表",
-            .ns150la: "新大洲本田 NS150LA",
+            .ns150xc: "新大洲本田 NS150XC",
             .sundiroNS125LA: "本田 NS125LA 5 寸"]
         return CWL(names[self]!)
     }
     var menuTitle: String { self == .shouqu || self == .kove625X ? title : title + CWL("（实验）") }
     var width: Int {
         switch self { case .sundiroNS125LA: return 800; case .shouqu: return 960; case .kove625X, .koveInstrument: return 640; case .moriniXCape1200: return 1024
-        case .kove450Rally: return 1280; case .kove800X: return 600; case .ns150la: return 896; default: return 1280 }
+        case .kove450Rally: return 1280; case .kove800X: return 600; case .ns150xc: return 906; default: return 1280 }
     }
     var height: Int {
         switch self { case .sundiroNS125LA: return 480; case .shouqu: return 416; case .kove625X, .koveInstrument: return 480; case .moriniXCape1200: return 464
-        case .kove450Rally: return 640; case .kove800X: return 1024; case .ns150la: return 768; default: return 720 }
+        case .kove450Rally: return 640; case .kove800X: return 1024; case .ns150xc: return 768; default: return 720 }
     }
     var fps: Int { transport == .shouqu ? 5 : (transport == .yunmo || transport == .erya) ? 10 : 30 }
     /// 本田车机固定把自己放在 P2P 网关位。
@@ -62,7 +62,7 @@ enum MotorcycleProfile: String, CaseIterable {
         if self == .shouqu {
             text += "\n" + CWL("在系统设置加入 DIRECT-WJMT_ 开头的仪表 Wi-Fi，并核对 Wi-Fi 预设。IP 留空尝试本机网段 .1，失败时填写仪表实际地址。首次先前台测试；480×208 是投屏区域，仪表英寸数尚待确认。")
         }
-        if self == .ns150la {
+        if self == .ns150xc {
             text += "\n" + CWL("在系统设置加入 DIRECT-go-SDH- 开头的仪表 Wi-Fi。仪表 IP 留空时使用本机网段 .1。投屏窗口为 448×384，使用 iPhone 操作 CarPlay。")
         }
         if self == .sundiroNS125LA {
@@ -80,7 +80,7 @@ enum MotorcycleProfile: String, CaseIterable {
             return .init(width: 800, height: 480, fps: 24, bitrate: 4_194_304,
                          label: title, discoversEasyConn: true, pxcVariant: .ns125la)
         }
-        return .init(width: width, height: height, fps: 30, bitrate: self == .ns150la ? 4_000_000 : 3_500_000,
-              label: title, discoversEasyConn: true, pxcVariant: self == .ns150la ? .ns150la : .standard)
+        return .init(width: width, height: height, fps: 30, bitrate: self == .ns150xc ? 4_000_000 : 3_500_000,
+              label: title, discoversEasyConn: true, pxcVariant: self == .ns150xc ? .ns150xc : .standard)
     }
 }
